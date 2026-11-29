@@ -17,3 +17,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests
       - run: python bench/run.py
+      - name: Install and run from outside the source tree
+        shell: bash
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          python -c "import tradename; assert 'site-packages' in tradename.__file__, tradename.__file__; print(tradename.__version__)"
+          tradename --help > /dev/null
+          tradename --version
