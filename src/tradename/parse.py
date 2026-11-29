@@ -245,11 +245,29 @@ def _plain_latin(raw: str) -> str:
     return "".join(c for c in s if "a" <= c <= "z")
 
 
+_STROKED = frozenset("øłđħıŧ")
+
+
 def _marks(raw: str) -> tuple:
-    """The letters of a word that carry a diacritic (ü, ö, é ...), in order."""
+    """The letters of a word that carry a diacritic (ü, ö, é, ё, й ...), in order.
+
+    Only a letter whose decomposition is a different base letter plus a combining
+    mark counts. Plain Cyrillic, Greek or Arabic letters are not ASCII, but they
+    carry no diacritic, so they are not marks. Latin letters with a stroke
+    (ø, ł, đ ...) do not decompose but still count."""
     if raw.isascii():
         return ()
-    return tuple(c for c in unicodedata.normalize("NFC", raw.lower()) if c.isalpha() and not c.isascii())
+    out = []
+    for c in unicodedata.normalize("NFC", raw.lower()):
+        if not c.isalpha() or c.isascii():
+            continue
+        if c in _STROKED:
+            out.append(c)
+            continue
+        d =unicodedata.normalize("NFD", c)
+        if len(d) > 1 and d[0] != c and d[0].isalpha() and any(unicodedata.combining(x) for x in d[1:]):
+            out.append(c)
+    return tuple(out)
 
 
 def _build():

@@ -215,6 +215,30 @@ class CrossScript(Base):
         self.assertSame("ПАО Газпром", "Public Joint Stock Company Gazprom")
         self.assertDifferent("ПАО Газпром", "PAO Gazprom Neft")
 
+    def test_cyrillic_letters_are_not_diacritics(self):
+        # 0.1.0 counted every Cyrillic letter as "a letter with a diacritic", so the
+        # Müller / Möller rule capped these at 0.7 and they scored 0.0
+        from tradename.parse import _marks
+        self.assertEqual(_marks("Газпром"), ())
+        self.assertEqual(_marks("مصرف"), ())
+        self.assertEqual(_marks("Фёдоров"), ("ё",))
+        self.assertEqual(_marks("Лукойл"), ("й",))
+        self.assertEqual(_marks("Müller"), ("ü",))
+        pairs = [("Лукойл", "Лукоил", "Lukoil", "Lukoil"),
+                 ("Фёдоров ООО", "Федоров ООО", "Fedorov LLC", "Fedorov LLC"),
+                 ("Газпром", "Гаспром", "Gazprom", "Gasprom"),
+                 ("Мюллер ООО", "Müller GmbH", "Мюллер ООО", "Muller GmbH")]   # as without the ü
+        for a, b, ra, rb in pairs:
+            self.assertSame(a, b)
+            self.assertAlmostEqual(tradename.score(a, b), tradename.score(ra, rb), delta=0.05, msg=(a, b))
+            self.assertAlmostEqual(tradename.score(a, b), tradename.score(b, a), places=9)
+
+    def test_two_different_diacritics_still_differ(self):
+        self.assertDifferent("Müller GmbH", "Möller GmbH")
+        self.assertDifferent("Müller", "Möller")
+        self.assertSame("Müller GmbH", "Muller GmbH")
+        self.assertSame("Müller GmbH", "Mueller GmbH")
+
     def test_other_scripts_are_compared_exactly(self):
         self.assertSame("株式会社東芝", "株式会社東芝")
         self.assertDifferent("株式会社東芝", "Toshiba Corporation")

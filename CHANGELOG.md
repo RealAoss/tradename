@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed: Cyrillic names that differ by one letter scored 0.0
+  (`Лукойл` / `Лукоил`, `Газпром` / `Гаспром`, `Фёдоров ООО` / `Федоров ООО`,
+  `Мюллер ООО` / `Müller GmbH`). Every non-ASCII letter was counted as a
+  letter with a diacritic, so the Müller / Möller rule capped the word at
+  0.7. Now only a letter that is a different base letter plus a combining
+  mark (é, ü, ö, ё, й) or a Latin letter with a stroke (ø, ł, đ) counts;
+  these pairs now score like their romanised forms. Müller / Möller still
+  do not match.
+- Benchmark results are unchanged.
+
 ## 0.1.0
 
 First release.
