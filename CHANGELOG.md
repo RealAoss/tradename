@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-11-30
+
+Published on PyPI: `pip install tradename`. No code changes; this release adds the
+workflow that builds the package and uploads it from GitHub releases.
+
 ## 0.1.1
 
 - Fixed: Cyrillic names that differ by one letter scored 0.0

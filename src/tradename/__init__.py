@@ -12,7 +12,7 @@ from .legal import LegalForm
 from .match import DEFAULT_THRESHOLD, Match, compare, is_match, keys, normalize, score
 from .parse import Company, parse
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = [
     "compare", "score", "is_match", "parse", "normalize", "keys",
     "Match", "Company", "LegalForm", "CompanyIndex", "dedupe", "DEFAULT_THRESHOLD", "__version__",
