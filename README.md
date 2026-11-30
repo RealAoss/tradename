@@ -1,5 +1,7 @@
 # tradename
 
+[![PyPI](https://img.shields.io/pypi/v/tradename)](https://pypi.org/project/tradename/) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/tradename/) [![CI](https://github.com/RealAoss/tradename/actions/workflows/ci.yml/badge.svg)](https://github.com/RealAoss/tradename/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Match company names across spellings, legal forms, abbreviations, word order and scripts.**
 `Samsung Electronics Co., Ltd.` = `SAMSUNG ELECTRONICS COMPANY LIMITED`,
 `شركة الخليج للتجارة والمقاولات ذ.م.م` = `Gulf Trading & Contracting Co. LLC`,
