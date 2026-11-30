@@ -222,10 +222,10 @@ duplicates, half of them in the other script; all 1,000 were found.
 ## Install
 
 ```bash
-pip install git+https://github.com/RealAoss/tradename
+pip install tradename
 ```
 
-or clone the repository and run `pip install .`. Python 3.10+.
+The latest development version: `pip install git+https://github.com/RealAoss/tradename`. Python 3.10+.
 
 ## Usage
 

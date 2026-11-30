@@ -1,5 +1,5 @@
 # Vendored from ismatch (https://github.com/RealAoss/ismatch), MIT licence, same
-# author. ismatch is not published on PyPI, so tradename carries its own copy.
+# author. tradename keeps its own copy so it has no dependencies.
 # Adapted for tradename; do not expect it to stay in sync with upstream.
 
 """Turn a single name token (Arabic, Hebrew or Latin script) into phonemes.
