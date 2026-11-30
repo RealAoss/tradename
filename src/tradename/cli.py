@@ -22,11 +22,27 @@ def _fail(message: str):
     raise SystemExit(2)
 
 
+HEADER_WORDS = frozenset({
+    "name", "names", "company", "companies", "company_name", "companyname",
+    "organization", "organisation", "organization_name", "organisation_name",
+    "business", "business_name", "firm", "legal_name", "trade_name", "entity",
+    "entity_name", "supplier", "vendor", "customer", "account", "account_name",
+    "اسم", "الاسم", "الشركة", "اسم_الشركة", "الاسم_التجاري",
+})
+
+
+def _is_header(cell: str) -> bool:
+    key = "_".join(cell.strip().lower().replace("-", " ").split())
+    return key in HEADER_WORDS
+
+
 def _read_names(path: str, column):
     """Read names from a text file (one per line) or a CSV / TSV column.
 
     A column given by name skips the header row; a column given by number
-    (or no column at all) reads every row, for files without a header.
+    reads every row, for files without a header. Without --column a CSV / TSV
+    file must have a single column; its first row is skipped when it is a
+    header word such as ``name`` or ``company``.
     """
     try:
         with open(path, encoding="utf-8-sig", newline="") as fh:
@@ -44,6 +60,12 @@ def _read_names(path: str, column):
         return []
     header = rows[0]
     if column is None:
+        width = max(len(r) for r in rows)
+        if width > 1:
+            _fail(f"{path!r} has {width} columns; choose one with --column (header is {header})")
+        # a one-column file: skip its first row when it is a header word
+        if header and _is_header(header[0]):
+            rows = rows[1:]
         col = 0
     elif column.isdigit():
         col = int(column)

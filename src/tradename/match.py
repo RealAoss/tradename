@@ -277,9 +277,15 @@ def _alike(xs: frozenset, ys: frozenset) -> bool:
     return any(x == y or x in ("", "h") or y in ("", "h") or (x, y) in CONF for x in xs for y in ys)
 
 
+_JOINABLE = ("core", "desc", "qual", "init")
+
+
 def _may_join(t: Token, u: Token, v: Token) -> bool:
     """Cheap test: could ``u`` + ``v`` written as one word be the word ``t``?"""
-    if not (u.kind == "core" and v.kind == "core" and u.script == v.script and u.script in ("ar", "la")
+    # Either half may be a vocabulary word or a single letter when the other
+    # name writes them as one distinctive word: Wal-Mart / Walmart,
+    # Pet Smart / Petsmart, K-Mart / Kmart.
+    if not (u.kind in _JOINABLE and v.kind in _JOINABLE and u.script == v.script and u.script in ("ar", "la")
             and not u.compound and not v.compound):
         return False
     # a joined word that matches has (nearly) the consonants of its two halves,

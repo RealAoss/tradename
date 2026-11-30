@@ -175,9 +175,15 @@ different-company pairs, 336 of them deliberately confusable.
 
 **This is the number to believe, and it is much lower than the development
 one.** On names it has never seen, `tradename` is rarely wrong when it says
-"same company" (precision 0.98) but misses about one true match in four. The
-matcher was not changed after this run; `python bench/run.py --errors` prints
-every wrong pair. The misses fall into a few families:
+"same company" (precision 0.98) but misses about one true match in four.
+`python bench/run.py --errors` prints every wrong pair.
+
+The table is the single run of version 0.1.2. Version 0.1.3 changed one rule
+after an outside report (`Walmart` / `Wal-Mart` scored 0.00, because *Mart*
+is a vocabulary word and was never rejoined); the change was not derived from
+this set. Re-running the set with 0.1.3 gives precision 0.982, recall 0.786,
+F1 0.873 overall. Since the set has now been seen twice, keep the first row as
+the number to believe. The misses of that run fall into a few families:
 
 - **Brand names and acronyms that are not derivable from the legal name**
   (`Mobily` for Etihad Etisalat, `Omantel` for Oman Telecommunications
@@ -185,7 +191,8 @@ every wrong pair. The misses fall into a few families:
   Itissalat Al-Maghrib). Linking these needs an alias table, which this
   library does not ship.
 - **Joined versus split brand words** (`EgyptAir` / `Egypt Air`, `Tunisair` /
-  `Tunis Air`, `Mashreqbank` / `Mashreq Bank`, `flynas` / `Fly Nas`).
+  `Tunis Air`, `Mashreqbank` / `Mashreq Bank`, `flynas` / `Fly Nas`). Fixed
+  in 0.1.3: these four now score 1.0.
 - **Brand names transliterated into Arabic** that are not in the vocabulary
   (`سوناطراك` / Sonatrach, `بلو أوشن` / Blue Ocean).
 - **A bare name against the same name with "Group" or a line of business**
@@ -383,7 +390,9 @@ $ tradename dedupe tests/companies.csv --column name
 Every command takes `--json`. `compare` takes `--threshold` and
 `--strict-legal-form`. `search` and `dedupe` read a text file with one name
 per line, or a CSV / TSV file with `--column` (a header name, or a 0-based
-number for a file without a header row). Exit codes: `0` match or results
+number for a file without a header row). A one-column CSV needs no
+`--column`; its first row is skipped when it is a header word such as `name`
+or `company`. Exit codes: `0` match or results
 found, `1` no match or nothing found, `2` usage or input error.
 `python -m tradename` works the same way.
 

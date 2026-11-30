@@ -525,6 +525,22 @@ class CommandLine(unittest.TestCase):
         code, out, _ = self.run_cli("dedupe", TXT, "--json")
         self.assertEqual(json.loads(out), [["Banco Santander, S.A.", "Banco Santander SA"]])
 
+    def test_one_column_csv_with_a_header_word(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "one.csv")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("name\nSiemens AG\nSiemens Aktiengesellschaft\n")
+            code, out, _ = self.run_cli("search", path, "Name")
+        self.assertNotIn("name", out.lower().split())
+
+    def test_joined_and_split_words(self):
+        for a, b in [("Walmart Inc.", "Wal-Mart Inc"), ("Kmart", "K-Mart"),
+                     ("Petsmart", "Pet Smart"), ("EgyptAir", "Egypt Air")]:
+            with self.subTest(a=a, b=b):
+                self.assertTrue(tradename.is_match(a, b))
+        self.assertFalse(tradename.is_match("Walmart", "Wal Bank"))
+
     def test_errors(self):
         code, out, err = self.run_cli("dedupe", os.path.join(HERE, "no-such-file.csv"))
         self.assertEqual(code, 2)
@@ -534,6 +550,9 @@ class CommandLine(unittest.TestCase):
         self.assertIn("not found", err)
         code, out, err = self.run_cli("search", CSV, "Siemens", "--column", "9")
         self.assertEqual(code, 2)
+        code, out, err = self.run_cli("dedupe", CSV, "--json")   # several columns, none chosen
+        self.assertEqual(code, 2)
+        self.assertIn("--column", err)
         code, out, err = self.run_cli()
         self.assertEqual(code, 2)
         code, out, err = self.run_cli("--version")

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.3 - 2026-11-30
+
+Bug fixes.
+
+- A word written as one in one name and split in the other is now matched
+  when one half is a vocabulary word or a single letter: `Walmart` /
+  `Wal-Mart`, `Kmart` / `K-Mart`, `Petsmart` / `Pet Smart` scored 0.00 and now
+  score 1.0. The README's known misses `EgyptAir` / `Egypt Air`, `Tunisair` /
+  `Tunis Air`, `Mashreqbank` / `Mashreq Bank` and `flynas` / `Fly Nas` are
+  fixed too. Development-set results are unchanged; see the README for the
+  blind set.
+- The CLI no longer reads the first column of a multi-column CSV silently
+  when `--column` is missing; it exits with code 2 and names the columns, as
+  ismatch and samename do. A one-column CSV skips a header row such as `name`.
+- Package metadata lists the supported Python versions; CI tests Python 3.10
+  to 3.14.
+
 ## 0.1.2 - 2026-11-30
 
 Published on PyPI: `pip install tradename`. No code changes; this release adds the

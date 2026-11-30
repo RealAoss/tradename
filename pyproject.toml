@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tradename"
-version = "0.1.2"
+version = "0.1.3"
 description = "Match company names across spellings, legal forms (Ltd, LLC, GmbH, S.A., ذ.م.م), abbreviations, word order and scripts. Zero dependencies."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,16 +19,25 @@ classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: Financial and Insurance Industry",
   "License :: OSI Approved :: MIT License",
-  "Natural Language :: English",
   "Natural Language :: Arabic",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Office/Business",
   "Topic :: Text Processing :: Linguistic",
 ]
 
 [project.urls]
 Homepage = "https://github.com/RealAoss/tradename"
+Source = "https://github.com/RealAoss/tradename"
 Issues = "https://github.com/RealAoss/tradename/issues"
+Changelog = "https://github.com/RealAoss/tradename/blob/main/CHANGELOG.md"
 
 [project.scripts]
 tradename = "tradename.cli:main"
